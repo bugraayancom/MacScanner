@@ -1,0 +1,8 @@
+# Never commit scan output — reports contain details about the machine.
+*.report.html
+report-*.html
+rapor-*.html
+/reports/
+/build/
+*.app/
+.DS_Store

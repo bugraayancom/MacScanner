@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacScanner</title><style>
+:root{--bg:#fbfbfd;--fg:#1d1d1f;--mut:#6e6e73;--card:#fff;--bd:#e3e3e8;
+--ok:#1c7c3c;--okb:#eaf7ee;--warn:#8a5a00;--warnb:#fff6e5;--crit:#b3261e;--critb:#fdecea}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e11;--fg:#f2f2f7;--mut:#98989f;--card:#17171c;--bd:#2c2c34;
+--ok:#5ed67f;--okb:#12291a;--warn:#f0b429;--warnb:#2b2109;--crit:#ff6b5e;--critb:#2e1210}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Segoe UI,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+.meta{color:var(--mut);font-size:13px;margin-bottom:28px}
+.verdict{border-radius:14px;padding:20px 24px;margin-bottom:28px;border:1px solid var(--bd)}
+.verdict.ok{background:var(--okb);border-color:var(--ok)}
+.verdict.warn{background:var(--warnb);border-color:var(--warn)}
+.verdict.crit{background:var(--critb);border-color:var(--crit)}
+.verdict b{font-size:20px;display:block;letter-spacing:-.01em}
+.counts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.chip{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--card)}
+.chip.c{color:var(--crit);border-color:var(--crit)}.chip.w{color:var(--warn);border-color:var(--warn)}
+.chip.o{color:var(--ok);border-color:var(--ok)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+td{padding:11px 14px;border-top:1px solid var(--bd);vertical-align:top}
+tr.sec td{background:var(--bg);font-weight:650;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+td.s{width:26px;font-weight:700}td.t{width:38%;font-weight:550}
+tr.ok td.s{color:var(--ok)}tr.warn td.s{color:var(--warn)}tr.crit td.s{color:var(--crit)}
+tr.crit td.t{color:var(--crit);font-weight:700}tr.warn td.t{color:var(--warn)}
+pre{margin:0;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);
+white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+footer{margin-top:24px;color:var(--mut);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>MacScanner</h1>
+<div class="meta">macOS 15.3 &middot; 2026-01-01 14:22 &middot; mode: quick &middot; v1.0.0</div>
+<div class="verdict crit"><b>THREATS FOUND</b>
+<div class="counts"><span class="chip c">1 critical</span><span class="chip w">2 warnings</span><span class="chip o">26 passed</span></div></div>
+<div class="tw"><table>
+<tr class="sec"><td colspan="3">System protections</td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">System Integrity Protection (SIP) enabled</td><td class="d"><pre></pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Gatekeeper enabled</td><td class="d"><pre></pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">XProtect signature version: 5355</td><td class="d"><pre></pre></td></tr>
+<tr class="warn"><td class="s">!</td><td class="t">FileVault is OFF</td><td class="d"><pre>Disk is unencrypted. System Settings &gt; Privacy &amp; Security &gt; FileVault</pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Application firewall enabled</td><td class="d"><pre></pre></td></tr>
+<tr class="sec"><td colspan="3">Installed application signatures</td></tr>
+<tr class="crit"><td class="s">X</td><td class="t">REVOKED CERTIFICATE: ExampleApp.app</td><td class="d"><pre>Apple revoked this signing certificate. Gatekeeper treats this app as malware.
+Path: /Applications/ExampleApp.app
+Signature: Developer ID Application: Example Vendor Inc. (AB12CD34EF)
+ACTION: delete it and reinstall only from the official source.</pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">24 applications checked</td><td class="d"><pre></pre></td></tr>
+<tr class="sec"><td colspan="3">Running process code signatures</td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">3 unsigned package-manager builds (expected)</td><td class="d"><pre>/opt/homebrew/opt/example-db/bin/exampled
+/opt/homebrew/opt/example-cache/bin/cached
+/opt/homebrew/Cellar/example-lang/1.0/bin/examplelang</pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">No unsigned processes outside package managers</td><td class="d"><pre></pre></td></tr>
+<tr class="sec"><td colspan="3">Persistence mechanisms</td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">~/Library/LaunchAgents - 4 items, no Apple impersonation</td><td class="d"><pre>com.examplevendor.updater.plist
+com.examplecorp.helper.plist
+homebrew.mxcl.example-db.plist
+homebrew.mxcl.example-cache.plist</pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Login items: ExampleVPN</td><td class="d"><pre></pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">crontab is empty</td><td class="d"><pre></pre></td></tr>
+<tr class="sec"><td colspan="3">System integrity</td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">/etc/hosts clean</td><td class="d"><pre></pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">DNS servers: 192.0.2.1 198.51.100.1</td><td class="d"><pre></pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Shell profiles clean</td><td class="d"><pre></pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Configuration profiles not checked (needs root)</td><td class="d"><pre></pre></td></tr>
+<tr class="sec"><td colspan="3">Browser extensions</td></tr>
+<tr class="warn"><td class="s">!</td><td class="t">Chrome/Default: Example Automation Helper (v0.4.2) - VERY HIGH privilege</td><td class="d"><pre>ID: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Risky permissions: cookies,debugger
+Host access: &lt;all_urls&gt;
+debugger/nativeMessaging can drive any page, read every cookie, or talk to native binaries.</pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Chrome/Default: Example Ad Blocker (v3.1.0)</td><td class="d"><pre>ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb - webRequest</pre></td></tr>
+<tr class="sec"><td colspan="3">Network exposure</td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">No externally reachable listening ports</td><td class="d"><pre></pre></td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Loopback-only services</td><td class="d"><pre>exampled -&gt; 127.0.0.1:5432
+cached   -&gt; 127.0.0.1:6379</pre></td></tr>
+<tr class="sec"><td colspan="3">Known malware traces</td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">No known malware paths found</td><td class="d"><pre></pre></td></tr>
+<tr class="sec"><td colspan="3">ClamAV signature scan</td></tr>
+<tr class="ok"><td class="s">+</td><td class="t">Skipped in quick mode</td><td class="d"><pre>Run with --full to include it.</pre></td></tr>
+</table></div><footer>MacScanner v1.0.0 &middot; Synthetic example data. This report never leaves your machine.</footer></div></body></html>
